@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/srim/">
+<title>Śrīṃ Yantra Mirror · Sattvagenic</title>
+<meta name="description" content="A chanting practice for your phone. Rest your eyes on the point of light, chant śrīṃ, and let what comes, come.">
+<link rel="canonical" href="https://www.sattvagenic.com/srim/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sattvagenic">
+<meta property="og:title" content="Śrīṃ Yantra Mirror">
+<meta property="og:description" content="Rest your eyes on the point of light. Chant, and let what comes, come.">
+<meta property="og:url" content="https://www.sattvagenic.com/srim/">
+<meta property="og:image" content="https://www.sattvagenic.com/srim/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face{font-family:"Tiro Devanagari Sanskrit";src:url(fonts/tiro-latin.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Tiro Devanagari Sanskrit";src:url(fonts/tiro-latin-ext.woff2) format("woff2");font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0300-036F,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB}
+/* The opening page takes the painting's cream, rose and teal in both themes; the piece itself is light out of black. */
+:root{color-scheme:light;--bg:#e3cba9;--ink:#3b1b1d;--dim:#6d4a40;--line:#b08a68;--gold:#a5474b;--teal:#24302f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Tiro Devanagari Sanskrit",Georgia,serif;overflow-x:clip}
+h1{font-size:clamp(32px,8.6vw,46px);line-height:1.05;font-weight:400;margin:0}
+p{margin:0}
+button,input{font:inherit;color:inherit}
+button{min-height:46px;cursor:pointer;border-radius:4px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#setup main{max-width:560px;margin:0 auto;padding:24px 20px 40px;display:grid;gap:18px}
+#top{background:var(--teal);border-bottom:3px double #c79a52}
+#pic{display:block;width:100%;max-width:560px;margin:0 auto;height:min(50vh,420px)}
+#lede{color:var(--dim);margin-top:8px}
+fieldset{border:0;margin:0;padding:0}
+legend{padding:0;margin-bottom:8px}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pick label{position:relative;display:grid;place-items:center;min-height:50px;border:1px solid var(--line);border-radius:4px;cursor:pointer}
+.pick input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.pick label:has(:checked){border-color:var(--gold);background:var(--gold);color:#fbeedb}
+.pick label:has(:focus-visible){outline:2px solid var(--ink);outline-offset:3px}
+#go{border:0;background:var(--teal);color:#f3dfb6;font-size:20px;min-height:58px;width:100%}
+#tapmode{background:none;border:1px solid var(--line);width:100%}
+#note{background:#f1dfc2;border:1px solid var(--line);padding:12px 14px;border-radius:4px}
+#track,#priv,#foot{color:var(--dim);font-size:15px}
+#foot a{color:inherit;display:inline-block;padding:10px 0;text-underline-offset:3px}
+#how{margin:0;padding:18px 0 0;list-style:none;display:grid;gap:10px;border-top:1px solid var(--line)}
+</style>
+<div id="setup">
+<div id="top"><canvas id="pic" role="img" aria-label="A yantra opening out of a single point of light"></canvas></div>
+<main>
+  <header>
+    <h1>Śrīṃ yantra mirror</h1>
+    <p id="lede">Rest your eyes on the point of light. Chant, and let what comes, come.</p>
+  </header>
+  <fieldset><legend>Repetitions</legend><div class="pick" id="counts">
+    <label><input type="radio" name="n" value="27" id="n-27">27</label>
+    <label><input type="radio" name="n" value="54" id="n-54">54</label>
+    <label><input type="radio" name="n" value="108" id="n-108" checked>108</label>
+  </div></fieldset>
+  <p id="note" role="status" hidden></p>
+  <button id="go" type="button">Begin</button>
+  <button id="tapmode" type="button">Begin, counting by taps</button>
+  <p id="track" role="status">Getting the face tracker ready. The first time is about a 10 MB download.</p>
+  <ul id="how">
+    <li>Stand the phone up at face height, about an arm’s length away.</li>
+    <li>Best after sunset, with one small lamp beside the phone, lighting your face. Any soft light will do, but the page makes its own darkness, so dim the room if you can.</li>
+    <li>Set the screen timeout to 10 minutes or more.</li>
+    <li>Stay quiet for the first three seconds, then chant with a short breath after each śrīṃ.</li>
+  </ul>
+  <p id="priv">The camera and microphone are used only inside this page. Nothing is recorded or sent anywhere.</p>
+  <p id="foot"><a href="/">Sattvagenic</a> · <a href="/privacy.html">Privacy</a></p>
+</main>
+</div>
+
+<style>
+#rite{position:fixed;inset:0;background:#000;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#rite canvas{position:absolute;inset:0;width:100%;height:100%}
+#hint{position:absolute;inset:auto 24px 14%;text-align:center;color:#7f86a8;transition:opacity 1.6s}
+#more{position:absolute;right:12px;bottom:12px;background:none;border:0;color:#8089b0;opacity:.45;padding:0 14px}
+#ctl{position:absolute;left:0;right:0;bottom:0;padding:16px 18px 22px;background:rgba(227,203,169,.96);display:grid;gap:14px}
+#ctl div{display:flex;gap:8px;align-items:center}
+#ctl button{flex:1;background:#f1dfc2;border:1px solid var(--line);padding:0 10px}
+#num{font-size:22px;flex:1.4}
+#ctl label{display:grid;gap:6px;color:var(--dim);font-size:15px}
+#sens{width:100%;height:32px;accent-color:var(--gold)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+<section id="rite" hidden aria-label="Yantra mirror">
+  <canvas id="gl"></canvas><canvas id="ink"></canvas>
+  <p id="hint"></p>
+  <button id="more" type="button">Controls</button>
+  <div id="ctl" hidden>
+    <div><span id="num"></span><button id="less" type="button" aria-label="Take one off">−1</button><button id="plus" type="button" aria-label="Add one">+1</button></div>
+    <label id="senswrap" for="sens">Hearing: loud chanting only, to soft murmuring<input id="sens" type="range" min="0" max="100" value="50"></label>
+    <div><button id="again" type="button">Start again</button><button id="stop" type="button">Finish</button></div>
+  </div>
+  <p class="sr" role="status" id="say"></p>
+</section>
+<video id="cam" playsinline muted autoplay aria-hidden="true" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none"></video>
+
+<script src="canon.js"></script>
+<script src="yantra.js"></script>
+<script src="goddess.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

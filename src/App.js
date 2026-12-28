@@ -593,6 +593,7 @@ function AppContent({ selectedImage, setSelectedImage }) {
         <li><Link to="/metta-morph">Metta-Morph</Link></li>
         <li><Link to="/mantra-roopa">Mantra Roopa</Link></li>
         <li><a href="/Tratak/" target="_blank" rel="noopener noreferrer">Tratak</a></li>
+        <li><a href="/srim/" target="_blank" rel="noopener noreferrer">Shreem Mirror</a></li>
       </ul>
     </li>
 <li><a href="/nadi">Nadi</a></li>

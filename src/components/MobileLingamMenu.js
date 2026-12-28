@@ -51,6 +51,7 @@ const MobileLingamMenu = () => {
               <h3>Meditations</h3>
               <Link to="/metta-morph" onClick={closeMenu}>Metta-Morph</Link>
               <a href="/Tratak/" target="_blank" rel="noopener noreferrer" onClick={closeMenu}>Tratak</a>
+              <a href="/srim/" target="_blank" rel="noopener noreferrer" onClick={closeMenu}>Shreem Mirror</a>
             </div>
 
             <div className="menu-section">
